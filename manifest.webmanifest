@@ -1,0 +1,11 @@
+{
+  "name": "WatchLater",
+  "short_name": "WatchLater",
+  "description": "Suggest movies to friends and say why. They decide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1417",
+  "theme_color": "#0a1417",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml" }, { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }]
+}

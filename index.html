@@ -1,34 +1,20 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>WatchLater has moved</title>
-<style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a1417; color: #f4f1ea; font: 1.125rem/1.5 system-ui, sans-serif; }
-  main { max-width: 24rem; padding: 1.5rem; }
-  h1 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.2; }
-  a { display: block; margin-top: 1.25rem; padding: 0.875rem; border-radius: 0.875rem; background: #d9ad65; color: #1b1408; font-weight: 650; text-align: center; text-decoration: none; }
-</style>
-</head>
-<body>
-<main>
-  <h1>WatchLater has moved</h1>
-  <p>Your account, list and friends came along. Log in once at the new address.</p>
-  <a href="https://watchlater-app.github.io/">Open WatchLater</a>
-</main>
-<script>
-  // Goes on to the new address by itself, to the same page. The button is for when that doesn't work.
-  const next = 'https://watchlater-app.github.io/' + location.hash
-  document.querySelector('a').href = next
-  try {
-    // The old login and the last list seen here are no use any more, so they don't stay behind on this device.
-    for (const key of Object.keys(localStorage)) if (key === 'sb-ueumqwaxdsgtqinorfiq-auth-token' || key.startsWith('watchlater-last-')) localStorage.removeItem(key)
-    navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((x) => x.scope.endsWith('/watchlater-app/') && x.unregister()))
-  } finally {
-    location.replace(next)
-  }
-</script>
-</body>
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://watchlater-app.github.io; connect-src https://watchlater-app.github.io https://ueumqwaxdsgtqinorfiq.supabase.co; img-src 'self' data: https://watchlater-app.github.io https://image.tmdb.org https://www.themoviedb.org; style-src 'self' 'sha256-yV5AviDJnQ271tX6aRKI1EZIWKTUct6Qo4+Kmn652hk=' https://watchlater-app.github.io; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0a1417">
+    <link rel="canonical" href="https://watchlater-app.github.io/">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon-180.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <title>WatchLater</title>
+    <style>.first{position:fixed;inset:0;margin:0;padding:40vh 1.5rem 0;background:#0a1417;color:#f4f1ea;font:1.125rem/1.5 system-ui,sans-serif;text-align:center}.first a{color:inherit}</style>
+    <script src="./open.js" defer></script>
+  </head>
+  <body>
+    <div id="root"><p class="first">Opening WatchLater…</p></div>
+  </body>
 </html>
