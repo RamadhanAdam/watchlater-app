@@ -15,14 +15,20 @@
 <body>
 <main>
   <h1>WatchLater has moved</h1>
-  <p>Your account, list and friends came along. Log in once at the new address, and turn alerts on again there if you use them.</p>
+  <p>Your account, list and friends came along. Log in once at the new address.</p>
   <a href="https://watchlater-app.github.io/">Open WatchLater</a>
 </main>
 <script>
-  document.querySelector('a').href += location.hash
-  // The old login and the last list seen here are no use any more, so they don't stay behind on this device.
-  for (const key of Object.keys(localStorage)) if (key === 'sb-ueumqwaxdsgtqinorfiq-auth-token' || key.startsWith('watchlater-last-')) localStorage.removeItem(key)
-  navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((x) => x.scope.endsWith('/watchlater-app/') && x.unregister()))
+  // Goes on to the new address by itself, to the same page. The button is for when that doesn't work.
+  const next = 'https://watchlater-app.github.io/' + location.hash
+  document.querySelector('a').href = next
+  try {
+    // The old login and the last list seen here are no use any more, so they don't stay behind on this device.
+    for (const key of Object.keys(localStorage)) if (key === 'sb-ueumqwaxdsgtqinorfiq-auth-token' || key.startsWith('watchlater-last-')) localStorage.removeItem(key)
+    navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((x) => x.scope.endsWith('/watchlater-app/') && x.unregister()))
+  } finally {
+    location.replace(next)
+  }
 </script>
 </body>
 </html>
