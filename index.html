@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>WatchLater has moved</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a1417; color: #f4f1ea; font: 1.125rem/1.5 system-ui, sans-serif; }
+  main { max-width: 24rem; padding: 1.5rem; }
+  h1 { margin: 0 0 0.5rem; font-size: 1.75rem; line-height: 1.2; }
+  a { display: block; margin-top: 1.25rem; padding: 0.875rem; border-radius: 0.875rem; background: #d9ad65; color: #1b1408; font-weight: 650; text-align: center; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>WatchLater has moved</h1>
+  <p>Your account, list and friends came along. Log in once at the new address, and turn alerts on again there if you use them.</p>
+  <a href="https://watchlater-app.github.io/">Open WatchLater</a>
+</main>
+<script>
+  document.querySelector('a').href += location.hash
+  // The old login and the last list seen here are no use any more, so they don't stay behind on this device.
+  for (const key of Object.keys(localStorage)) if (key === 'sb-ueumqwaxdsgtqinorfiq-auth-token' || key.startsWith('watchlater-last-')) localStorage.removeItem(key)
+  navigator.serviceWorker?.getRegistrations().then((all) => all.forEach((x) => x.scope.endsWith('/watchlater-app/') && x.unregister()))
+</script>
+</body>
+</html>
